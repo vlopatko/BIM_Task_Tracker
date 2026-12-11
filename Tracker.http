@@ -1,0 +1,73 @@
+@baseUrl = http://127.0.0.1:5080
+@projectId = 10000000-0000-0000-0000-000000000001
+@userId = 20000000-0000-0000-0000-000000000001
+@taskId = 30000000-0000-0000-0000-000000000001
+
+### 200 — Специфікація OpenAPI
+GET {{baseUrl}}/swagger/v1/swagger.json
+
+### 501 — Список проєктів
+GET {{baseUrl}}/api/projects
+
+### 501 — Задачі проєкту
+GET {{baseUrl}}/api/projects/{{projectId}}/tasks
+
+### 501 — Створення задачі
+POST {{baseUrl}}/api/projects/{{projectId}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Review deck drawing",
+  "assigneeId": "{{userId}}",
+  "deadline": "2027-01-15"
+}
+
+### 501 — Зміна статусу
+PATCH {{baseUrl}}/api/tasks/{{taskId}}/status
+Content-Type: application/json
+
+{ "status": "Done" }
+
+### 400 — Два статуси в одному полі
+PATCH {{baseUrl}}/api/tasks/{{taskId}}/status
+Content-Type: application/json
+
+{ "status": "Open, InProgress" }
+
+### 400 — Невідомий статус
+PATCH {{baseUrl}}/api/tasks/{{taskId}}/status
+Content-Type: application/json
+
+{ "status": "Unknown" }
+
+### 501 — Коментарі задачі
+GET {{baseUrl}}/api/tasks/{{taskId}}/comments
+
+### 501 — Додавання коментаря
+POST {{baseUrl}}/api/tasks/{{taskId}}/comments
+Content-Type: application/json
+
+{ "body": "Check the expansion joint detail." }
+
+### 501 — Вкладення задачі
+GET {{baseUrl}}/api/tasks/{{taskId}}/attachments
+
+### 501 — Додавання метаданих файлу
+POST {{baseUrl}}/api/tasks/{{taskId}}/attachments
+Content-Type: application/json
+
+{
+  "fileName": "deck.pdf",
+  "contentType": "application/pdf",
+  "sizeBytes": 2048
+}
+
+### 400 — Від’ємний розмір файлу
+POST {{baseUrl}}/api/tasks/{{taskId}}/attachments
+Content-Type: application/json
+
+{
+  "fileName": "deck.pdf",
+  "contentType": "application/pdf",
+  "sizeBytes": -1
+}
