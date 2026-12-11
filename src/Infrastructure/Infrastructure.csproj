@@ -2,4 +2,7 @@
   <ItemGroup>
     <ProjectReference Include="../Application/Application.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.2" />
+  </ItemGroup>
 </Project>
