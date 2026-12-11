@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+.env
+*.user
+*.suo
+# Local copy of the assignment
+/Web backend - тестове.pdf
