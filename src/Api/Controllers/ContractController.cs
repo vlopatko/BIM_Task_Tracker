@@ -1,0 +1,14 @@
+using Microsoft.AspNetCore.Mvc;
+
+namespace Tracker.Api.Controllers;
+
+[ApiController]
+[ProducesResponseType(typeof(ValidationProblemDetails), 400)]
+[ProducesResponseType(typeof(ProblemDetails), 401)]
+[ProducesResponseType(typeof(ProblemDetails), 501)]
+public abstract class ContractController : ControllerBase
+{
+    protected ObjectResult Pending() => Problem(
+        statusCode: StatusCodes.Status501NotImplemented,
+        title: "Operation is specified but not implemented.");
+}
