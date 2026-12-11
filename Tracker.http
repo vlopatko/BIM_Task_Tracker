@@ -3,16 +3,16 @@
 @userId = 20000000-0000-0000-0000-000000000001
 @taskId = 30000000-0000-0000-0000-000000000001
 
-### 200 — Специфікація OpenAPI
+### 200 — Спецификация OpenAPI
 GET {{baseUrl}}/swagger/v1/swagger.json
 
-### 501 — Список проєктів
+### 501 — Список проектов
 GET {{baseUrl}}/api/projects
 
-### 501 — Задачі проєкту
+### 501 — Задачи проекта
 GET {{baseUrl}}/api/projects/{{projectId}}/tasks
 
-### 501 — Створення задачі
+### 501 — Создание задачи
 POST {{baseUrl}}/api/projects/{{projectId}}/tasks
 Content-Type: application/json
 
@@ -22,37 +22,37 @@ Content-Type: application/json
   "deadline": "2027-01-15"
 }
 
-### 501 — Зміна статусу
+### 501 — Изменение статуса
 PATCH {{baseUrl}}/api/tasks/{{taskId}}/status
 Content-Type: application/json
 
 { "status": "Done" }
 
-### 400 — Два статуси в одному полі
+### 400 — Два статуса в одном поле
 PATCH {{baseUrl}}/api/tasks/{{taskId}}/status
 Content-Type: application/json
 
 { "status": "Open, InProgress" }
 
-### 400 — Невідомий статус
+### 400 — Неизвестный статус
 PATCH {{baseUrl}}/api/tasks/{{taskId}}/status
 Content-Type: application/json
 
 { "status": "Unknown" }
 
-### 501 — Коментарі задачі
+### 501 — Комментарии к задаче
 GET {{baseUrl}}/api/tasks/{{taskId}}/comments
 
-### 501 — Додавання коментаря
+### 501 — Добавление комментария
 POST {{baseUrl}}/api/tasks/{{taskId}}/comments
 Content-Type: application/json
 
 { "body": "Check the expansion joint detail." }
 
-### 501 — Вкладення задачі
+### 501 — Вложения задачи
 GET {{baseUrl}}/api/tasks/{{taskId}}/attachments
 
-### 501 — Додавання метаданих файлу
+### 501 — Добавление метаданных файла
 POST {{baseUrl}}/api/tasks/{{taskId}}/attachments
 Content-Type: application/json
 
@@ -62,7 +62,7 @@ Content-Type: application/json
   "sizeBytes": 2048
 }
 
-### 400 — Від’ємний розмір файлу
+### 400 — Отрицательный размер файла
 POST {{baseUrl}}/api/tasks/{{taskId}}/attachments
 Content-Type: application/json
 
